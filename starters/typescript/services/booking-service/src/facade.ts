@@ -9,6 +9,9 @@
  */
 
 /** Ce que le catalogue sait d'un événement. */
+import { createBookingService } from './application/booking-service.ts'
+import { createMemoryStore } from './infrastructure/booking-store.ts'
+
 export interface EventInfo {
   id: string
   title: string
@@ -59,6 +62,18 @@ export interface BookingCore {
   get(query: { bookingId: string; userId: string }): Promise<BookingView>
 }
 
-export function createBookingCore(deps: BookingCoreDeps): BookingCore {
+/*export function createBookingCore(deps: BookingCoreDeps): BookingCore {
   throw new Error('À vous de jouer : implémentez createBookingCore (voir contrat/facade-coeur-metier.md)')
+}*/
+
+class BookingError extends Error {
+  code: BookingErrorCode
+  constructor(code: BookingErrorCode) {
+    super(code)
+    this.code = code
+  }
+}
+
+export function createBookingCore(deps: BookingCoreDeps): BookingCore {
+  return createBookingService(deps, createMemoryStore())
 }
