@@ -22,6 +22,7 @@ les situations, les missions, le code dont vous héritez et de quoi vérifier vo
 | Séance | Situation | Mission | Ce qui sert |
 |:-:|---|---|---|
 | 1 | [`situations/01-message-cto.md`](situations/01-message-cto.md) | [`missions/seance-01.md`](missions/seance-01.md) | `legacy/prototype-v0`, `templates/audit.md`, `templates/adr.md` |
+| 2 | [`situations/02-ticket-po.md`](situations/02-ticket-po.md) | [`missions/seance-02.md`](missions/seance-02.md) | `starters/`, `contrat/facade-coeur-metier.md`, `pr-ia/02-cancel-booking.md` |
 
 ## Corrigés
 
